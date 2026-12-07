@@ -1,5 +1,11 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="6" fill="#0ea5e9"/>
-  <text x="16" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle" dominant-baseline="middle">VK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="VK monogram">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FAF9F5" stroke="#E4E1D6" stroke-width="2.5" />
+  <path
+    d="M14.5 20.5H20.3L26.2 38.6L32.1 20.5H37.4L28.7 44.5H23.4L14.5 20.5Z"
+    fill="#181816"
+  />
+  <path
+    d="M38.5 20.5H43.4V31.1L51.3 20.5H57.1L48.4 31.8L57.5 44.5H51.4L44.6 34.9L43.4 36.4V44.5H38.5V20.5Z"
+    fill="#B84A27"
+  />
 </svg>
-
