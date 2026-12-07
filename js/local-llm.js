@@ -1,19 +1,27 @@
 export const MODEL_CONFIG = Object.freeze({
-id: 'HuggingFaceTB/SmolLM2-360M-Instruct',
-label: 'SmolLM2-360M Instruct (ONNX)',
-approxSizeMB: 260,
-approxSizeWasmMB: 348,
+id: 'onnx-community/Qwen3-0.6B-ONNX',
+label: 'Qwen3-0.6B (ONNX)',
+approxSizeMB: 543,
+approxSizeWasmMB: 589,
 dtypeWebGPU: 'q4f16',
 dtypeWebGPUFallback: 'q4',
 dtypeWASM: 'q8',
 cdnUrl: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js',
-hfUrl: 'https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct',
+hfUrl: 'https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX',
 });
 const EXPECTED_WEIGHT_BYTES = Object.freeze({
-q4f16: 272734617,
-q8: 364590000,
-q4: 387973120,
+q4f16: 569800000,
+q8: 617700000,
+q4: 919100000,
 });
+function stripThinkTags(text) {
+if (typeof text !== 'string') return '';
+return text
+.replace(/<think>[\s\S]*?<\/think>/gi, '')
+.replace(/<think>[\s\S]*$/gi, '')
+.replace(/<\/think>/gi, '')
+.trim();
+}
 function formatRuntimeError(err) {
 if (!err) return 'unknown runtime error';
 if (typeof err === 'string' && err.trim()) return err.trim();
@@ -770,19 +778,18 @@ mode: 'local-llm',
 const isMetaGreeting =
 /^(hi|hey|hello|yo|sup|greetings)\b/i.test(safeQuery) ||
 /\b(what can you do|how do you work|who are you|help me|what can i ask)\b/i.test(safeQuery);
-const matches = isMetaGreeting ? [] : retrieveContext(safeQuery, chunks, 2);
+const rawMatches = isMetaGreeting ? [] : retrieveContext(safeQuery, chunks, 2);
+const matches =
+rawMatches.length > 1 && rawMatches[1].score < rawMatches[0].score * 0.55
+? [rawMatches[0]]
+: rawMatches;
 const missingTerms = isMetaGreeting ? [] : findMissingSpecificTerms(safeQuery, chunks);
 const matchedTopics = [];
 const contextLines = [];
 if (isMetaGreeting) {
 matchedTopics.push('overview');
-const intro = findIntroChunk(chunks);
-if (intro) {
-const u = unpackChunk(intro);
-contextLines.push(`- ${sanitizeProse(u.text).slice(0, 420)}`);
-}
 contextLines.push(
-"- Topics you can answer about Vishnu: his ServiceNow and iOPEX AI engineering work, open-source PRs in Basalt (#1372, merged) and vLLM (#72113, open), Equifax internship, Georgia Tech MS CS (ML), projects like Hy-Genie, and his Python/FastAPI/PyTorch stack."
+"This is a local AI assistant running in the browser on Vishnu Krishnan's portfolio. It can answer questions about Vishnu's work at iOPEX and ServiceNow, his open-source PRs in Basalt (#1372, merged) and vLLM (#72113, open), his Equifax Model Monitoring internship, his Georgia Tech MS CS (Machine Learning), Hy-Genie, and his Python/FastAPI/PyTorch stack."
 );
 } else if (matches.length > 0) {
 for (const m of matches) {
@@ -792,36 +799,38 @@ matchedTopics.push(u.topic);
 }
 const compactText = sanitizeProse(u.text).slice(0, 560);
 if (compactText) {
-contextLines.push(`- ${compactText}`);
+contextLines.push(compactText);
 }
 }
 if (missingTerms.length > 0 && missingTerms.length <= 2) {
 contextLines.push(
-`- Note: ${missingTerms.join(', ')} is not listed in Vishnu's profile.`
+`Note: ${missingTerms.join(', ')} is not listed in Vishnu Krishnan's profile.`
 );
 }
 } else {
-const intro = findIntroChunk(chunks);
-if (intro) {
-const u = unpackChunk(intro);
-const compactIntro = sanitizeProse(u.text).slice(0, 320);
-if (compactIntro) {
-contextLines.push(`- ${compactIntro}`);
-}
-}
+const missingLabel =
+missingTerms.length > 0
+? `${missingTerms.join(', ')} is not listed in Vishnu Krishnan's profile.`
+: "That specific topic is not listed in Vishnu Krishnan's profile.";
 contextLines.push(
-"- That specific topic is not listed in Vishnu Krishnan's verified profile. Suggest asking about his vLLM and Basalt PRs, ServiceNow and iOPEX work, Equifax internship, projects, or stack."
+`${missingLabel} Verified topics on his profile include his ServiceNow and iOPEX AI work, vLLM (#72113) and Basalt (#1372) open-source PRs, Equifax internship, Georgia Tech MS CS (ML), Hy-Genie, and his Python/FastAPI/PyTorch stack.`
 );
 }
 const messages = [
 {
 role: 'system',
-content:
-"You are a factual portfolio Q&A bot. Answer in 2 short sentences using ONLY the Facts below. Refer to Vishnu in third person. Copy exact project names, PR numbers, and metrics from the Facts. Never invent companies, roles, or tools not listed in the Facts.",
+content: [
+'You answer questions about Vishnu Krishnan using ONLY the Context provided.',
+'Rules:',
+'1. Answer in 2 concise sentences directly addressing the question.',
+'2. Use ONLY facts from the Context. Never invent companies, universities, tools, or roles.',
+"3. If the Context says a topic is not in Vishnu's profile, state that plainly and suggest asking about his ServiceNow work, vLLM/Basalt PRs, or Equifax internship.",
+'4. Refer to him as Vishnu (third person). No markdown lists and no em dashes.',
+].join('\n'),
 },
 {
 role: 'user',
-content: `Facts:\n${contextLines.join('\n')}\n\nQuestion: ${safeQuery}`,
+content: `Context: ${contextLines.join(' ')}\n\nQuestion: ${safeQuery} /no_think`,
 },
 ];
 const startTime = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -837,9 +846,10 @@ skip_special_tokens: true,
 callback_function: (chunkText) => {
 if (typeof chunkText === 'string' && chunkText.length > 0) {
 streamedText += chunkText;
-if (typeof onToken === 'function') {
+const visible = sanitizeProse(stripThinkTags(streamedText));
+if (visible && typeof onToken === 'function') {
 try {
-onToken(sanitizeProse(streamedText));
+onToken(visible);
 } catch {
 }
 }
@@ -866,7 +876,7 @@ stoppingCriteria.push(stopper);
 }
 try {
 const genOptions = {
-max_new_tokens: 90,
+max_new_tokens: 110,
 do_sample: false,
 repetition_penalty: 1.05,
 return_full_text: false,
@@ -874,7 +884,7 @@ return_full_text: false,
 if (streamer) genOptions.streamer = streamer;
 if (stoppingCriteria) genOptions.stopping_criteria = stoppingCriteria;
 const output = await this._pipeline(messages, genOptions);
-const rawText = extractGeneratedText(output, streamedText);
+const rawText = stripThinkTags(extractGeneratedText(output, streamedText));
 const finalText = sanitizeProse(rawText.replace(/^answer\s*:\s*/i, ''));
 const latencyMs = Math.max(
 1,

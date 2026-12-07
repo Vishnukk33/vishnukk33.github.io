@@ -161,7 +161,7 @@ role: 'status',
 });
 const answerEl = el('p', {
 className: 'llm-answer-text llm-answer-text--placeholder',
-text: 'Pick a prompt or ask a question below. Clicking Ask downloads SmolLM2-360M once (~260 MB, cached in your browser) and streams answers locally on your device.',
+text: 'Pick a prompt or ask a question below. Clicking Ask downloads Qwen3-0.6B once (~543 MB, cached in your browser) and streams answers locally on your device.',
 });
 const telemetryEl = el('div', { className: 'llm-telemetry' }, [
 el('span', { text: 'runtime: idle (opt-in)' }),
@@ -173,7 +173,7 @@ const device = client.getDevice();
 const deviceLabel = device === 'webgpu' ? 'WebGPU' : 'WASM';
 if (ready) {
 modeBadge.className = 'mode-badge mode-badge--local';
-modeLabel.textContent = `SmolLM2-360M (${deviceLabel})`;
+modeLabel.textContent = `Qwen3-0.6B (${deviceLabel})`;
 } else if (isLoadingModel) {
 modeBadge.className = 'mode-badge';
 modeLabel.textContent = 'Loading...';
@@ -287,7 +287,7 @@ if (!query || isGenerating || isLoadingModel) return;
 setNotice('');
 if (!client.isReady()) {
 answerEl.classList.remove('llm-answer-text--placeholder');
-answerEl.textContent = 'Loading SmolLM2-360M locally in your browser before answering...';
+answerEl.textContent = 'Loading Qwen3-0.6B locally in your browser before answering...';
 const loaded = await ensureModelLoaded();
 if (!loaded) {
 answerEl.classList.add('llm-answer-text--placeholder');
@@ -369,7 +369,7 @@ if (gpu.supported && gpu.fp16) {
 estimatedMB = MODEL_CONFIG.approxSizeMB;
 hintText = `${gpu.label} ready (~${estimatedMB} MB, q4f16). Model: `;
 } else if (gpu.supported) {
-estimatedMB = 370;
+estimatedMB = 877;
 hintText = `${gpu.label} ready (~${estimatedMB} MB, q4). Model: `;
 } else {
 estimatedMB = MODEL_CONFIG.approxSizeWasmMB;
@@ -389,7 +389,7 @@ el('div', { className: 'llm-heading-group' }, [
 el('h3', { className: 'llm-title', text: 'Ask a tiny LLM running in your browser' }),
 el('p', {
 className: 'llm-subtitle',
-text: 'Zero backend APIs. Runs SmolLM2-360M locally via WebGPU/WASM, grounded in verified profile notes.',
+text: 'Zero backend APIs. Runs Qwen3-0.6B locally via WebGPU/WASM, grounded in verified profile notes.',
 }),
 ]),
 el('div', { className: 'llm-mode-controls' }, [modeBadge]),

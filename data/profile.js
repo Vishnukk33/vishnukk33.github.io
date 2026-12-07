@@ -6,7 +6,7 @@ location: "San Jose, CA",
 tagline:
 "Building production LLM agents, evaluation pipelines, MCP tooling, and open-source inference systems.",
 bio: [
-"I am an Associate Data Scientist at iOPEX Technologies in San Jose, currently embedded on a ServiceNow client engagement as a Data Scientist and Software Engineer. Most of my day-to-day work sits at the intersection of applied AI and backend engineering: shipping production agent workflows, measuring them properly in LangSmith, debugging them in Splunk, and building MCP servers in FastAPI and TypeScript.",
+"I am an Associate Data Scientist at iOPEX Technologies in San Jose, currently embedded on a ServiceNow client engagement as a Data Scientist and Software Engineer. Most of my day-to-day work sits at the intersection of applied AI and backend engineering: shipping production agent workflows, measuring them properly in LangSmith, and building MCP servers in FastAPI and TypeScript.",
 "Earlier at iOPEX, I built a Multimodal RAG media-planning platform on Qdrant and co-architected Elevaite, an internal multi-agent orchestration framework. Before that, I completed my M.S. in Computer Science (Machine Learning) at Georgia Tech, where I was a Graduate Teaching Assistant for CS 4400 (Database Systems), and interned on Equifax's Model Monitoring team.",
 "Outside of work, I contribute to open-source LLM inference engines, including merged Prometheus serving metrics in Basalt and a tool-calling streaming parser fix in vLLM."
 ],
@@ -67,7 +67,7 @@ title: "ServiceNow Client Engagement (Data Scientist / Software Engineer)",
 dates: "Aug 2025 - Present",
 highlights: [
 "Designed, prototyped, and shipped the Master Agreement Summarization Agent and Master Agreement Checklist extraction workflows in production using Azure OpenAI, ServiceNow AI Agent Studio, JavaScript, and prompt engineering, cutting legal document processing turnaround by >60%.",
-"Defined evaluation metrics and benchmarking pipelines in LangSmith for an AI contract redlining agent across prompt variations to reach >92% extraction accuracy; built ServiceNow and LangSmith observability dashboards and diagnosed production issues in Splunk.",
+"Defined evaluation metrics and benchmarking pipelines in LangSmith for an AI contract redlining agent across prompt variations to reach >92% extraction accuracy, and built ServiceNow and LangSmith observability dashboards.",
 "Built custom Model Context Protocol (MCP) servers in FastAPI (Python) and TypeScript to operationalize tool-use across ServiceNow instances, and built an automated defect-triage assistant integrated with Claude Code that reduced developer iteration cycles by ~40%."
 ]
 },
@@ -174,7 +174,6 @@ items: [
 category: "Evaluation, Infra & Data",
 items: [
 "LangSmith",
-"Splunk",
 "ServiceNow AI Agent Studio",
 "Docker",
 "Helm",
@@ -241,10 +240,9 @@ keywords: [
 "92%",
 "observability",
 "dashboards",
-"splunk",
 "debugging"
 ],
-text: "For an AI contract redlining agent on the ServiceNow engagement, Vishnu defined evaluation metrics and benchmarking pipelines in LangSmith across prompt variations to achieve >92% extraction accuracy. He also built ServiceNow and LangSmith observability dashboards and diagnosed production issues in Splunk."
+text: "For an AI contract redlining agent on the ServiceNow engagement, Vishnu defined evaluation metrics and benchmarking pipelines in LangSmith across prompt variations to achieve >92% extraction accuracy, and built ServiceNow and LangSmith observability dashboards."
 },
 {
 id: "servicenow-mcp",
@@ -459,7 +457,7 @@ keywords: [
 "mongodb",
 "bigquery"
 ],
-text: "Vishnu holds the Anthropic Claude Partner Developer Certification. His technical stack includes Python, SQL, TypeScript, JavaScript, FastAPI, REST APIs, Node.js, Git, and CI/CD; Azure OpenAI, Anthropic Claude, LangGraph, LangChain, MCP, Prompt Engineering, Multimodal RAG, PyTorch, Scikit-learn, XGBoost, and ARIMA/SARIMAX; and LangSmith, Splunk, ServiceNow AI Agent Studio, Docker, Helm, Apache Airflow, Qdrant, PostgreSQL, MongoDB, and BigQuery."
+text: "Vishnu holds the Anthropic Claude Partner Developer Certification. His technical stack includes Python, SQL, TypeScript, JavaScript, FastAPI, REST APIs, Node.js, Git, and CI/CD; Azure OpenAI, Anthropic Claude, LangGraph, LangChain, MCP, Prompt Engineering, Multimodal RAG, PyTorch, Scikit-learn, XGBoost, and ARIMA/SARIMAX; and LangSmith, ServiceNow AI Agent Studio, Docker, Helm, Apache Airflow, Qdrant, PostgreSQL, MongoDB, and BigQuery."
 },
 {
 id: "contact",
