@@ -185,8 +185,7 @@ items: [
 ]
 }
 ],
-footerNote:
-"San Jose, CA. Static site with an optional in-browser local LLM."
+footerNote: "San Jose, CA."
 };
 export const KNOWLEDGE_CHUNKS = [
 {

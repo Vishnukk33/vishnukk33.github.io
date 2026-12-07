@@ -5,6 +5,7 @@ detectWebGPU,
 LocalLLMClient,
 } from './local-llm.js';
 const THEME_STORAGE_KEY = 'vk-theme';
+const ENABLE_LOCAL_LLM = false;
 function el(tag, attrs = {}, children = []) {
 const node = document.createElement(tag);
 for (const [key, value] of Object.entries(attrs)) {
@@ -597,7 +598,9 @@ const root = document.getElementById('app-root');
 if (!root) return;
 const fragment = document.createDocumentFragment();
 fragment.appendChild(buildHeroSection());
+if (ENABLE_LOCAL_LLM) {
 fragment.appendChild(buildAskSection());
+}
 fragment.appendChild(buildOpenSourceSection());
 fragment.appendChild(buildExperienceSection());
 fragment.appendChild(buildProjectsSection());
